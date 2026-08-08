@@ -1,6 +1,6 @@
 ---
 title: "Rack recovery across different buildings"
-date: 2027-08-01
+date: 2026-08-01
 description: "A standard process for data center technicians to respond to events of rack failures in a machine learning data center"
 url: "https://omardata.com"
 tags: ["Rack failures", "SPARE parts"]
