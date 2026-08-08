@@ -4,7 +4,7 @@ date: 2026-08-08
 description: "A methodical process for locating a lost switch when there is no information about its physical location"
 url: "https://omardata.com"
 tags: ["No labels", "Switches", "Data Center"]
-image: "../../assets/images/projects/fiber-switch-panel.jpg"
+image: "../../assets/images/projects/network-device-detail.jpg"
 ---
 
 ## The problem
