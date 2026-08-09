@@ -21,16 +21,4 @@ const quotes = defineCollection({
   }),
 });
 
-const projects = defineCollection({
-  loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
-  schema: ({ image }) => z.object({
-    title: z.string(),
-    date: z.date(),
-    description: z.string(),
-    url: z.string().optional(),
-    tags: z.array(z.string()).optional(),
-    image: image().optional(),
-  }),
-});
-
-export const collections = { blog, quotes, projects };
+export const collections = { blog, quotes };

@@ -9,7 +9,7 @@ Build a website with:
 The website content will be:
 
 - A portfolio page
-- Three blog-type pages: blogs, quotes, projects
+- Two blog-type pages: blogs, quotes
 
 ### Build requirements
 
@@ -40,7 +40,7 @@ Created a layout
 Layout features:
 - Nav: logo left (links to home), links + search right (desktop); hamburger menu (tablet/mobile)
 - Nav logo: `public/logoWhite_77x50.png` rendered at natural size (77×50px)
-- Nav links order: Projects, Blog, Quotes — no Home link (the logo serves that purpose)
+- Nav links order: Blog, Quotes — no Home link (the logo serves that purpose)
 - Nav link font size: `text-lg` (18px)
 - Nav and footer background: `#3E4249` with white text
 - Content width constrained to `max-w-4xl`, centered
@@ -49,17 +49,14 @@ Layout features:
 
 All pages are using the new layout
 
-- `src/pages/index.astro` — Home (portfolio), four sections:
+- `src/pages/index.astro` — Home (portfolio), three sections:
   1. **Hero**: profile photo (`public/profile.jpg`) left, intro text + social icons right
-  2. **Latest Projects**: 2-column grid, up to 6, links to `/projects`
-  3. **Latest Posts**: 2-column grid, up to 4, links to `/blog`
-  4. **Latest Quotes**: 2-column grid, up to 6, links to `/quotes`
+  2. **Latest Posts**: 2-column grid, up to 4, links to `/blog`
+  3. **Latest Quotes**: 2-column grid, up to 6, links to `/quotes`
 - `src/pages/blog.astro` — Blog listing
 - `src/pages/blog/[slug].astro` — Individual blog post
 - `src/pages/quotes.astro` — Quotes listing
 - `src/pages/quotes/[slug].astro` — Individual quote
-- `src/pages/projects.astro` — Projects listing
-- `src/pages/projects/[slug].astro` — Individual project
 
 ### Content collections
 
@@ -80,15 +77,6 @@ Content lives in `src/content/<collection>/` as Markdown files.
 - `image` — local image (optional) — shown as card cover image
 - Body: the quote text
 
-**projects** (`src/content/projects/*.md`)
-- `title` — string
-- `date` — date
-- `description` — string
-- `url` — string (optional)
-- `tags` — string[] (optional)
-- `image` — local image (optional) — shown as card cover image
-- Body: full project write-up
-
 ### Typography
 
 - Font: **IBM Plex Sans** (weights 300–700) loaded from Google Fonts in `BaseLayout.astro`
@@ -101,7 +89,7 @@ Content lives in `src/content/<collection>/` as Markdown files.
 - All page headings use `text-gray-900`
 - Listing pages use a 2-column grid (`md:grid-cols-2`); cards show a cover image (or gray placeholder), then title/date, then description
 - Listing cards use `bg-gray-50 border border-gray-200` with `hover:bg-gray-100`
-- Blog and project detail pages use a `.post-content` class with scoped `<style>` blocks to style rendered Markdown (no typography plugin installed)
+- Blog detail pages use a `.post-content` class with scoped `<style>` blocks to style rendered Markdown (no typography plugin installed)
 
 ### Image setup
 
@@ -122,7 +110,7 @@ Unsplash provides free, professional-quality photos with no attribution required
 3. Download it sized for a card using curl:
 
 ```bash
-curl -sL "https://images.unsplash.com/photo-{ID}?w=800&h=400&fit=crop&q=80" -o src/assets/images/projects/specialized-rack.jpg
+curl -sL "https://images.unsplash.com/photo-{ID}?w=800&h=400&fit=crop&q=80" -o src/assets/images/blog/my-post.jpg
 ```
 
 Parameters:
