@@ -16,7 +16,7 @@ const { Content } = await render(quote);
 
 <BaseLayout title={`"${quote.data.author}"`}>
   <article class="max-w-2xl mx-auto py-8">
-    <blockquote class="border-l-4 border-gray-400 pl-6">
+    <div class="quote-content">
       <div class="text-2xl text-gray-800 italic leading-relaxed">
         <Content />
       </div>
@@ -24,7 +24,7 @@ const { Content } = await render(quote);
         — <span class="font-medium">{quote.data.author}</span>
         {quote.data.source && <span class="text-gray-400">, <em>{quote.data.source}</em></span>}
       </footer>
-    </blockquote>
+    </div>
     <div class="mt-10">
       <a href="/quotes" class="text-sm text-gray-500 hover:text-gray-800">← All quotes</a>
     </div>
@@ -32,7 +32,12 @@ const { Content } = await render(quote);
 </BaseLayout>
 
 <style>
-  blockquote:has(table) {
+  /* Opt-in left bar: only applies when the markdown body uses a ">" blockquote */
+  .quote-content :global(blockquote) {
+    border-left: 4px solid #9ca3af;
+    padding-left: 1.5rem;
+  }
+  .quote-content :global(blockquote:has(table)) {
     border-left: none;
     padding-left: 0;
   }
